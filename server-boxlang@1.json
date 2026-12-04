@@ -2,7 +2,7 @@
     "name":"stachebox-boxlang@1",
     "app":{
         "serverHomeDirectory":"./.engine/boxlang",
-        "cfengine":"boxlang@be"
+        "cfengine":"boxlang"
     },
 	"jvm": {
 		"javaVersion":"openjdk21_jdk"

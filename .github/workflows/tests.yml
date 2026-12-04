@@ -20,19 +20,15 @@ jobs:
     continue-on-error: ${{ matrix.experimental }}
     strategy:
       matrix:
-        cfengine: [ "lucee@5", "adobe@2018", "adobe@2021", "adobe@2023" ]
+        cfengine: [ "lucee@5", "lucee@6", "adobe@2018", "adobe@2021", "adobe@2023" ]
         ELASTICSEARCH_VERSION: [ "7.17.8", "8.14.1" ]
         experimental: [false]
-        coldboxVersion: [ "^6.0.0", "^7.0.0" ]
+        coldboxVersion: [ "^7.0.0", "^8.0.0" ]
         include:
-          - cfengine: "lucee@6"
-            ELASTICSEARCH_VERSION: "8.14.1"
-            coldboxVersion: "^7.0.0"
-            experimental: true
           - cfengine: "boxlang@1"
             ELASTICSEARCH_VERSION: "8.14.1"
-            coldboxVersion: "be"
-            experimental: true
+            coldboxVersion: "8"
+            experimental: false
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v3.2.0
