@@ -1,9 +1,9 @@
-component extends="coldbox.system.testing.BaseTestCase"{
-	function newEventArgs( method = "GET" ) {
+component extends="coldbox.system.testing.BaseTestCase" {
 
-		//clear out all request keys
-		for( var key in request ){
-			if( findNoCase( "wirebox:", key ) ){
+	function newEventArgs( method = "GET" ){
+		// clear out all request keys
+		for ( var key in request ) {
+			if ( findNoCase( "wirebox:", key ) ) {
 				structDelete( REQUEST, key );
 			}
 		}
@@ -13,21 +13,25 @@ component extends="coldbox.system.testing.BaseTestCase"{
 		var event = getRequestContext();
 		prepareMock( event )
 			.$( "getHTTPMethod", arguments.method )
-			.$( method = "getHTTPHeader", callback = function( string name ) {
-				if ( arguments.name == "X-Requested-With" ){
-					return "XMLHttpRequest";
+			.$(
+				method   = "getHTTPHeader",
+				callback = function( string name ){
+					if ( arguments.name == "X-Requested-With" ) {
+						return "XMLHttpRequest";
+					}
+					return "";
 				}
-				return "";
-			} );
+			);
 
-		var rc = event.getCollection();
-		var prc = event.getCollection( private=true );
+		var rc  = event.getCollection();
+		var prc = event.getCollection( private = true );
 
 
 		return {
-			"event":event,
-			"rc":rc,
-			"prc":prc
+			"event" : event,
+			"rc"    : rc,
+			"prc"   : prc
 		};
 	}
+
 }

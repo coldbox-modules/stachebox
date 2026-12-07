@@ -6,8 +6,8 @@
     "description":"",
     "dependencies":{},
     "devDependencies":{
-        "coldbox":"7",
-        "testbox":"^4",
+        "coldbox":"8",
+        "testbox":"7",
         "route-visualizer":"^1",
         "cfmigrations":"^3.0.7",
         "elastic-apm-agent":"jar:https://repo1.maven.org/maven2/co/elastic/apm/elastic-apm-agent/1.35.0/elastic-apm-agent-1.35.0.jar"

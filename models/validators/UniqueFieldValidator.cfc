@@ -4,14 +4,14 @@
 component accessors="true" singleton {
 
 	// Properties
-    property name="name";
-    property name="wirebox" inject="wirebox";
+	property name="name";
+	property name="wirebox" inject="wirebox";
 
 	/**
 	 * Constructor
 	 */
 	UniqueFieldValidator function init(){
-		variables.name       = "UniqueFieldValidator";
+		variables.name = "UniqueFieldValidator";
 		return this;
 	}
 
@@ -37,14 +37,22 @@ component accessors="true" singleton {
 			isNull( arguments.targetValue ) || ( isSimpleValue( arguments.targetValue ) && !len( arguments.targetValue ) )
 		) {
 			return true;
-        }
+		}
 
-		var searchBuilder = variables.wirebox.getInstance( "SearchBuilder@cbelasticsearch" )
-							.new( arguments.target.getSearchIndexName() )
-							.filterTerm( arguments.field, arguments.targetValue );
+		var searchBuilder = variables.wirebox
+			.getInstance( "SearchBuilder@cbelasticsearch" )
+			.new( arguments.target.getSearchIndexName() )
+			.filterTerm(
+				arguments.field,
+				arguments.targetValue
+			);
 
-        if( !isNull( arguments.target.getId() ) && len( arguments.target.getId() ) ){
-            searchBuilder.filterTerm( "_id", arguments.target.getId(), "must_not" );
+		if ( !isNull( arguments.target.getId() ) && len( arguments.target.getId() ) ) {
+			searchBuilder.filterTerm(
+				"_id",
+				arguments.target.getId(),
+				"must_not"
+			);
 		}
 
 		// validate uniqueness
@@ -71,14 +79,13 @@ component accessors="true" singleton {
 	}
 
 	string function commonName( field ){
-		switch( field ){
+		switch ( field ) {
 			case "email":
 				return "Email Address";
 			case "username":
 				return "Username";
 			default:
 				return field;
-
 		}
 	}
 

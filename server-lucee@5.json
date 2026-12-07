@@ -4,6 +4,9 @@
         "serverHomeDirectory":"./.engine/lucee5",
         "cfengine":"lucee@5"
     },
+	"jvm" : {
+		"javaVersion" : "11"
+	},
     "web":{
         "http":{
             "port":"60299"

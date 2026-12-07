@@ -21,7 +21,11 @@ component {
 	this.mappings[ "/tests" ] = getDirectoryFromPath( getCurrentTemplatePath() );
 
 	// The application root
-	rootPath                 = reReplaceNoCase( this.mappings[ "/tests" ], "tests(\\|/)", "" );
+	rootPath = reReplaceNoCase(
+		this.mappings[ "/tests" ],
+		"tests(\\|/)",
+		""
+	);
 	this.mappings[ "/root" ] = rootPath;
 
 	// Map back to its root

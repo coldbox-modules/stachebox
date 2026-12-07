@@ -8,11 +8,11 @@ if( !structKeyExists( url, "route" ) ){
 * Provides a proxy to the the application handlers for HTTP-based testing
 **/
 // In case bootstrap or controller are missing, perform a manual startup
-if ( 
-	!structKeyExists( application, "cbBootstrap" ) 
+if (
+	!structKeyExists( application, "cbBootstrap" )
 	||
 	!structKeyExists( application, "cbController" )
-	|| 	
+	||
 	application.cbBootStrap.isfwReinit() )
 {
 
@@ -20,22 +20,22 @@ if (
 	COLDBOX_APP_MAPPING		= "";
 	COLDBOX_CONFIG_FILE 	= COLDBOX_APP_ROOT_PATH & "config/Coldbox.cfc";
 	//we need a separate app key so that we don't mess up the existing context of our test runner
-	COLDBOX_APP_KEY 		= "WEAT-Test-Proxy";
+	COLDBOX_APP_KEY 		= "Test-Proxy";
 
-	application.cbBootstrap = new coldbox.system.Bootstrap( 
-														COLDBOX_CONFIG_FILE, 
-														COLDBOX_APP_ROOT_PATH, 
-														COLDBOX_APP_KEY, 
-														COLDBOX_APP_MAPPING 
+	application.cbBootstrap = new coldbox.system.Bootstrap(
+														COLDBOX_CONFIG_FILE,
+														COLDBOX_APP_ROOT_PATH,
+														COLDBOX_APP_KEY,
+														COLDBOX_APP_MAPPING
 													);
 	application.cbBootstrap.loadColdbox();
 }
 
 // Local Logging
-if( 
+if(
 	structKeyExists( application, "cbController")
-	&& 
-	application.cbController.getSetting( "environment" ) == "development" 
+	&&
+	application.cbController.getSetting( "environment" ) == "development"
 ){
 	this.ormsettings.logSQL = true;
 }

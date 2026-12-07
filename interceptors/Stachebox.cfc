@@ -140,6 +140,7 @@ component{
 
 		var javaURI = createObject( "java", "java.net.URI" );
 		var basePath = javaURI.create( event.getSESBaseURL() ).getPath();
+		if( len( basePath ) && right( basePath, 1 ) != "/" ) basePath &= "/";
 		var stacheboxBasePath = basePath & "stachebox";
 		var loginUrl = !findNoCase( "@stachebox", variables.moduleSettings.cbsecurity.authentication.userService )
 							? cbSecuritySettings.keyExists( "invalidAuthenticationEvent" ) ? cbSecuritySettings.invalidAuthenticationEvent : stacheboxBasePath & "/login"
