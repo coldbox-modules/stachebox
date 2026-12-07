@@ -117,7 +117,7 @@ component
         if( !isNull( arguments.userStruct ) ){
             return populate( arguments.userStruct );
         } else {
-            return application.wirebox.getInstance( "User@WEATPublicSecurity" );
+            return application.wirebox.getInstance( "User@stachebox" );
         }
     }
 
