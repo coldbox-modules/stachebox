@@ -19,6 +19,7 @@ jobs:
       ENVIRONMENT: development
     continue-on-error: ${{ matrix.experimental }}
     strategy:
+      fail-fast: false
       matrix:
         cfengine: [ "lucee@5", "lucee@6", "adobe@2023", "adobe@2025" ]
         ELASTICSEARCH_VERSION: [ "7.17.8", "8.14.1" ]
