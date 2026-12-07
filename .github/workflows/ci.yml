@@ -55,7 +55,8 @@ jobs:
 
       - name: Compile Release Static assets
         run: |
-          npm install && npm run prod
+          npm install
+          npm run prod
           cd $GITHUB_WORKSPACE
 
       - name: Setup Environment Variables For Build Process
