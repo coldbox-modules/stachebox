@@ -15,7 +15,7 @@
             "/moduleroot/stachebox/includes":"includes",
             "/stachebox/includes":"includes"
         },
-		"webroot" : "test-harness"
+        "webroot":"test-harness"
     },
     "openBrowser":false
 }

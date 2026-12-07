@@ -122,7 +122,7 @@ component
     }
 
     function populate( required struct userStruct ){
-        var beanPopulator = new coldbox.system.core.dynamic.BeanPopulator();
+        var beanPopulator = new coldbox.system.core.dynamic.ObjectPopulator();
 
         beanPopulator.populateFromStruct(
             this,

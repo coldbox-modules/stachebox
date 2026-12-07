@@ -47,6 +47,7 @@ component{
 	// Module Root + Path Mappings
 	this.mappings[ "/moduleroot" ] = moduleRootPath;
 	this.mappings[ "/#request.MODULE_NAME#" ] = modulePath;
+	this.mappings[ "/cbelasticsearch" ] = modulePath & "/modules/logstash/modules/cbelasticsearch";
 
 
 	// application start
