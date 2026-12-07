@@ -20,7 +20,7 @@ jobs:
     continue-on-error: ${{ matrix.experimental }}
     strategy:
       matrix:
-        cfengine: [ "lucee@5", "lucee@6", "adobe@2018", "adobe@2021", "adobe@2023" ]
+        cfengine: [ "lucee@5", "lucee@6", "adobe@2023", "adobe@2025" ]
         ELASTICSEARCH_VERSION: [ "7.17.8", "8.14.1" ]
         experimental: [false]
         coldboxVersion: [ "^7.0.0", "^8.0.0" ]
