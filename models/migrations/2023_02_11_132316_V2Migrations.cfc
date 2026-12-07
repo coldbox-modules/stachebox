@@ -1,18 +1,25 @@
 component {
+
 	property name="wirebox" inject="wirebox";
 
-    function up( searchClient ) {
+	function up( searchClient ){
 		var moduleSettings = wirebox.getInstance( "coldbox:moduleSettings:stachebox" );
 
-		if( findNoCase( "@stachebox", moduleSettings.cbsecurity.authentication.userService ) ){
-			var searchBuilder = searchClient.newSearchBuilder()
-									.new( moduleSettings.usersIndex )
-									.mustNotExist( "allowLogin" );
-			if( searchBuilder.count() ){
+		if (
+			findNoCase(
+				"@stachebox",
+				moduleSettings.cbsecurity.authentication.userService
+			)
+		) {
+			var searchBuilder = searchClient
+				.newSearchBuilder()
+				.new( moduleSettings.usersIndex )
+				.mustNotExist( "allowLogin" );
+			if ( searchBuilder.count() ) {
 				searchClient.updateByQuery(
 					searchBuilder,
 					{
-						"lang" : "painless",
+						"lang"   : "painless",
 						"source" : "ctx._source.allowLogin = true"
 					},
 					true
@@ -20,15 +27,22 @@ component {
 			}
 		}
 
-		var indexPattern = wirebox.getInstance( "SettingService@stachebox" ).getByName( "logIndexPattern" ).getMemento();
-		if( findNoCase( "logstash-", indexPattern.value ) ){
+		var indexPattern = wirebox
+			.getInstance( "SettingService@stachebox" )
+			.getByName( "logIndexPattern" )
+			.getMemento();
+		if ( findNoCase( "logstash-", indexPattern.value ) ) {
 			indexPattern.value = "logs-*";
-			searchClient.newDocument().new( moduleSettings.settingsIndex ).populate( indexPattern ).setId( indexPattern.id ).save();
+			searchClient
+				.newDocument()
+				.new( moduleSettings.settingsIndex )
+				.populate( indexPattern )
+				.setId( indexPattern.id )
+				.save();
 		}
-    }
+	}
 
-    function down( searchClient ) {
-
-    }
+	function down( searchClient ){
+	}
 
 }
