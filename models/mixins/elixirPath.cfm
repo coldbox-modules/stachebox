@@ -11,8 +11,8 @@
         var includesLocation    = "includes";
         // call this through the application scope in case we are outside of a handler
         var event = application.cbController.getRequestService().getContext();
-        var mapping             = ( useModuleRoot && len( event.getCurrentModule() ) ) ?
-                                        event.getModuleRoot() :
+        var mapping             = useModuleRoot ?
+                                        event.getModuleRoot( "stachebox" ) :
                                         application.cbController.getSetting( "appMapping" );
         var filePath            = expandPath( "#mapping#/#includesLocation#/rev-manifest.json" );
 
