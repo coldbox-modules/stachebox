@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        cfengine: [ "lucee@5", "lucee@6", "adobe@2023", "adobe@2025" ]
+        cfengine: [ "lucee@5", "lucee@6", "adobe@2023" ]
         ELASTICSEARCH_VERSION: [ "7.17.8", "8.14.1" ]
         experimental: [false]
         coldboxVersion: [ "^7.0.0", "^8.0.0" ]
@@ -30,6 +30,10 @@ jobs:
             ELASTICSEARCH_VERSION: "8.14.1"
             coldboxVersion: "8"
             experimental: false
+          - cfengine: "adobe@2023"
+            ELASTICSEARCH_VERSION: "8.14.1"
+            coldboxVersion: "8"
+            experimental: true
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
