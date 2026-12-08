@@ -10,7 +10,7 @@
         "testbox":"7",
         "route-visualizer":"^1",
         "cfmigrations":"^3.0.7",
-        "elastic-apm-agent":"jar:https://repo1.maven.org/maven2/co/elastic/apm/elastic-apm-agent/1.35.0/elastic-apm-agent-1.35.0.jar"
+        "elastic-apm-agent":"jar:https://maven-central.storage-download.googleapis.com/maven2/co/elastic/apm/elastic-apm-agent/1.35.0/elastic-apm-agent-1.35.0.jar"
     },
     "installPaths":{
         "coldbox":"coldbox/",
