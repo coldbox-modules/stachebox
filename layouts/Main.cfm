@@ -13,7 +13,7 @@
 		<link href="#event.getModuleRoot( "stachebox" )#/includes/images/stachebox-icon.png" rel="shortcut icon" type="image/png" />
 		<!--- View Port --->
 		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-		<link rel="stylesheet" href="#elixirPath( "css/app.css" )#"/>
+		<link rel="stylesheet" href="#elixirPath( "css/app.css", true )#"/>
 	</head>
 
 	<body class="bg-gray-800 font-sans leading-normal tracking-normal">
@@ -22,9 +22,9 @@
 		<script type="application/javascript">
 			window.globalData = #getInstance( "Util@cbelasticsearch" ).toJSON( prc.globalData )#;
 		</script>
-		<script type="application/javascript" src="#elixirPath( "js/runtime.js" )#"></script>
-		<script type="application/javascript" src="#elixirPath( "js/vendor.js" )#"></script>
-		<script type="application/javascript" src="#elixirPath( "js/app.js" )#"></script>
+		<script type="application/javascript" src="#elixirPath( "js/runtime.js", true )#"></script>
+		<script type="application/javascript" src="#elixirPath( "js/vendor.js", true )#"></script>
+		<script type="application/javascript" src="#elixirPath( "js/app.js", true )#"></script>
 	</body>
 </cfoutput>
 
