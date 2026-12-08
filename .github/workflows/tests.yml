@@ -30,7 +30,7 @@ jobs:
             ELASTICSEARCH_VERSION: "8.14.1"
             coldboxVersion: "8"
             experimental: false
-          - cfengine: "adobe@2023"
+          - cfengine: "adobe@2025"
             ELASTICSEARCH_VERSION: "8.14.1"
             coldboxVersion: "8"
             experimental: true
