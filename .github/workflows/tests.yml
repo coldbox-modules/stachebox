@@ -53,10 +53,10 @@ jobs:
           cd test-harness && box package set dependencies.coldbox=${{ matrix.coldboxVersion }} && cd ../
           box run-script harness:install
 
-      - name:  Install Node 18
+      - name:  Install Node 25
         uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: 25.2.1
 
       - name: Compile Release Static assets
         run: |
